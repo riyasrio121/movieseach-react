@@ -5,7 +5,7 @@ import { defineConfig } from 'vite'
 
 // https://vite.dev/config/
 export default defineConfig({
-  base: '/movie/',
+  base: '/movieseach-react/',
   devtools: {
     // Remove this `apply` property to enable devtools for build as well
     apply: 'serve',
@@ -22,7 +22,7 @@ export default defineConfig({
       configureServer(server) {
         server.middlewares.use(async (req, res, next) => {
           const url = req.url?.split('?')[0]
-          if (url === '/movie/' || url === '/movie/index.html') {
+          if (url === '/movieseach-react/' || url === '/movieseach-react/index.html') {
             const raw = fs.readFileSync(path.resolve('template.html'), 'utf-8')
             const html = await server.transformIndexHtml(req.url, raw)
             res.statusCode = 200
